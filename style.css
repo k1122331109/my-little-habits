@@ -1,0 +1,652 @@
+
+:root {
+    --bg: #F5F3EF;
+    --card: #FFFFFF;
+    --soft: #EAE8E1;
+    --text: #454640;
+    --subtext: #92928A;
+    --green: #A8B5A0;
+    --green-dark: #788873;
+    --border: #E7E5DF;
+    --shadow: 0 4px 16px rgba(70, 70, 60, 0.05);
+}
+
+body.dark {
+    --bg: #292B29;
+    --card: #353834;
+    --soft: #41453F;
+    --text: #ECECE5;
+    --subtext: #A9ADA3;
+    --green: #A8B5A0;
+    --green-dark: #B8C5AF;
+    --border: #484B45;
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    transition: background 0.2s, color 0.2s;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.app {
+    max-width: 600px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 0 20px 100px;
+}
+
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 0;
+}
+
+.top-header h1 {
+    font-size: 17px;
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+
+.theme-button {
+    border: none;
+    background: var(--card);
+    color: var(--text);
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    box-shadow: var(--shadow);
+    font-size: 18px;
+}
+
+.page {
+    display: none;
+    animation: fadeIn 0.2s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.greeting {
+    margin-bottom: 22px;
+}
+
+.greeting h2 {
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.greeting p {
+    font-size: 12px;
+    color: var(--subtext);
+}
+
+.welcome-card {
+    border-radius: 18px;
+}
+
+.date-card {
+    background: var(--soft);
+    padding: 24px 20px;
+    margin-bottom: 30px;
+}
+
+.date-card .date {
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+    color: var(--text);
+}
+
+.date-card .weekday {
+    font-size: 14px;
+    color: var(--green-dark);
+    margin-bottom: 12px;
+}
+
+.date-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--subtext);
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.section-heading h3,
+.section-block h3,
+.form-card h3,
+.setting-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.progress-section {
+    margin-bottom: 32px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 9px;
+    border-radius: 20px;
+    background: var(--soft);
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0;
+    border-radius: 20px;
+    background: var(--green);
+    transition: width 0.3s ease;
+}
+
+#progressText {
+    color: var(--green-dark);
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.muted-text {
+    color: var(--subtext);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.section-block {
+    margin-bottom: 30px;
+}
+
+.text-button {
+    border: none;
+    background: transparent;
+    color: var(--green-dark);
+    font-size: 12px;
+}
+
+.habit-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.habit-card {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 15px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+}
+
+.habit-icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    display: block;
+}
+
+.shape-circle {
+    border-radius: 50%;
+}
+
+.shape-square {
+    border-radius: 5px;
+}
+
+.shape-triangle {
+    clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+}
+
+.shape-diamond {
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+}
+
+.habit-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.habit-info h4 {
+    font-size: 14px;
+    margin-bottom: 5px;
+    overflow-wrap: anywhere;
+}
+
+.habit-info p {
+    font-size: 11px;
+    color: var(--subtext);
+}
+
+.habit-check {
+    border: 1px solid var(--border);
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--bg);
+    color: white;
+    font-size: 16px;
+}
+
+.habit-check.completed {
+    background: var(--green);
+    border-color: var(--green);
+}
+
+.habit-card.is-completed .habit-info h4 {
+    color: var(--subtext);
+    text-decoration: line-through;
+}
+
+.quote-card {
+    background: var(--soft);
+    border-radius: 16px;
+    padding: 22px;
+    text-align: center;
+    margin-top: 25px;
+}
+
+.quote-card p {
+    font-size: 14px;
+    font-style: italic;
+    margin-bottom: 8px;
+}
+
+.quote-card span {
+    font-size: 11px;
+    color: var(--subtext);
+}
+
+.page-heading {
+    margin: 12px 0 24px;
+}
+
+.page-heading h2 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.page-heading p {
+    color: var(--subtext);
+    font-size: 12px;
+}
+
+.form-card,
+.setting-card,
+.calendar-card {
+    background: var(--card);
+    padding: 20px;
+    border-radius: 17px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    margin-bottom: 25px;
+}
+
+.form-card h3,
+.setting-card h3 {
+    margin-bottom: 18px;
+}
+
+#habitForm {
+    display: flex;
+    flex-direction: column;
+}
+
+#habitForm label,
+.import-label {
+    font-size: 12px;
+    color: var(--subtext);
+    margin: 12px 0 7px;
+}
+
+#habitForm input,
+#habitForm select,
+#importFile {
+    width: 100%;
+    padding: 12px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+}
+
+#habitForm input:focus,
+#habitForm select:focus {
+    border-color: var(--green);
+}
+
+.form-hint {
+    color: var(--subtext);
+    font-size: 10px;
+    margin-top: 7px;
+    line-height: 1.6;
+}
+
+.primary-button {
+    background: var(--green);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 13px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 18px;
+}
+
+.primary-button:active {
+    opacity: 0.8;
+}
+
+.habit-manage {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.delete-button {
+    border: none;
+    background: transparent;
+    color: #B98780;
+    font-size: 12px;
+    padding: 8px;
+}
+
+.empty-message {
+    color: var(--subtext);
+    font-size: 12px;
+    padding: 20px 10px;
+    text-align: center;
+}
+
+.calendar-card {
+    padding: 16px;
+}
+
+.calendar-header,
+.month-selector {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.calendar-header h3,
+.month-selector h3 {
+    font-size: 15px;
+}
+
+.calendar-arrow {
+    background: var(--soft);
+    color: var(--text);
+    border: none;
+    border-radius: 8px;
+    width: 34px;
+    height: 34px;
+    font-size: 20px;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    text-align: center;
+}
+
+.calendar-day-name {
+    font-size: 10px;
+    color: var(--subtext);
+    padding: 8px 0;
+}
+
+.calendar-day {
+    border: none;
+    background: transparent;
+    color: var(--text);
+    min-height: 42px;
+    border-radius: 10px;
+    font-size: 12px;
+    position: relative;
+}
+
+.calendar-day.has-record::after {
+    content: "";
+    width: 5px;
+    height: 5px;
+    background: var(--green);
+    border-radius: 50%;
+    position: absolute;
+    bottom: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.calendar-day.selected {
+    background: var(--green);
+    color: white;
+}
+
+.calendar-day.today {
+    outline: 1px solid var(--green);
+}
+
+.calendar-hint {
+    color: var(--subtext);
+    font-size: 10px;
+    margin-top: 14px;
+}
+
+.month-selector {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 15px;
+    box-shadow: var(--shadow);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+}
+
+.stat-card span {
+    display: block;
+    font-size: 11px;
+    color: var(--subtext);
+    margin-bottom: 12px;
+}
+
+.stat-card strong {
+    font-size: 25px;
+    color: var(--green-dark);
+}
+
+.stats-explanation {
+    color: var(--subtext);
+    font-size: 11px;
+    line-height: 1.7;
+    margin-bottom: 28px;
+}
+
+.stats-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.stats-row {
+    padding: 15px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.stats-row-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.stats-row-top span:last-child {
+    color: var(--green-dark);
+    text-align: right;
+}
+
+.stats-row p {
+    font-size: 10px;
+    color: var(--subtext);
+    margin-top: 8px;
+}
+
+.setting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.setting-row strong {
+    font-size: 13px;
+}
+
+.setting-row p {
+    font-size: 11px;
+    color: var(--subtext);
+    margin-top: 5px;
+}
+
+.secondary-button {
+    background: var(--soft);
+    color: var(--text);
+    border: none;
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+.setting-card .primary-button {
+    width: 100%;
+}
+
+.setting-card .small-note {
+    color: var(--subtext);
+    font-size: 10px;
+    margin-top: 10px;
+    line-height: 1.6;
+}
+
+.import-label {
+    display: block;
+}
+
+#selectedDateTitle {
+    margin-bottom: 15px;
+}
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    justify-content: space-around;
+    background: var(--card);
+    border-top: 1px solid var(--border);
+    padding: 10px 5px calc(10px + env(safe-area-inset-bottom));
+    z-index: 10;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    border: none;
+    background: transparent;
+    color: var(--subtext);
+    min-width: 48px;
+}
+
+.nav-item span {
+    font-size: 21px;
+}
+
+.nav-item small {
+    font-size: 10px;
+}
+
+.nav-item.active {
+    color: var(--green-dark);
+}
+
+@media (max-width: 380px) {
+    .app {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .habit-card {
+        padding: 12px;
+    }
+
+    .habit-icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .nav-item {
+        min-width: 42px;
+    }
+}

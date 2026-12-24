@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F5F3EF">
+    <title>My Little Habits</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app">
+
+        <header class="top-header">
+            <h1>My Little Habits</h1>
+            <button id="themeToggle" class="theme-button" aria-label="切換主題">☾</button>
+        </header>
+
+        <main>
+
+            <!-- 首頁 -->
+            <section id="homePage" class="page active">
+
+                <section class="greeting">
+                    <h2>今天也要好好生活 ☘️</h2>
+                    <p>每一個小小的完成，都是進步。</p>
+                </section>
+
+                <section class="welcome-card date-card">
+                    <p class="date" id="todayDate"></p>
+                    <p class="weekday" id="todayWeekday"></p>
+                    <p class="date-label">MY DAILY JOURNAL</p>
+                </section>
+
+                <section class="progress-section">
+                    <div class="section-heading">
+                        <h3>今日進度</h3>
+                        <span id="progressText">0%</span>
+                    </div>
+
+                    <div class="progress-bar">
+                        <div id="progressFill" class="progress-fill"></div>
+                    </div>
+
+                    <p id="progressDescription" class="muted-text">
+                        開始今天的小目標吧！
+                    </p>
+                </section>
+
+                <section class="section-block">
+                    <div class="section-heading">
+                        <h3>今日習慣</h3>
+                        <button class="text-button" data-page="habitsPage">
+                            管理習慣 →
+                        </button>
+                    </div>
+
+                    <div id="homeHabitList" class="habit-list"></div>
+                </section>
+
+                <section class="quote-card">
+                    <p>“Small steps every day.”</p>
+                    <span>慢慢來，也是一種前進。</span>
+                </section>
+
+            </section>
+
+
+            <!-- 習慣管理 -->
+            <section id="habitsPage" class="page">
+
+                <div class="page-heading">
+                    <h2>我的習慣</h2>
+                    <p>建立想持續培養的小小目標。</p>
+                </div>
+
+                <section class="form-card">
+                    <h3>新增習慣</h3>
+
+                    <form id="habitForm">
+
+                        <label for="habitName">習慣名稱</label>
+                        <input
+                            type="text"
+                            id="habitName"
+                            placeholder="例如：閱讀"
+                            maxlength="30"
+                            required
+                        >
+
+                        <label for="habitGoal">每週目標（次）</label>
+                        <input
+                            type="number"
+                            id="habitGoal"
+                            min="1"
+                            max="7"
+                            value="3"
+                            required
+                        >
+
+                        <p class="form-hint">
+                            例如每週運動 3 次，系統會以星期日到星期六計算。
+                        </p>
+
+                        <label for="habitShape">選擇幾何圖形</label>
+                        <select id="habitShape">
+                            <option value="circle">圓形</option>
+                            <option value="square">正方形</option>
+                            <option value="triangle">三角形</option>
+                            <option value="diamond">菱形</option>
+                        </select>
+
+                        <label for="habitColor">選擇莫蘭迪色系</label>
+                        <select id="habitColor">
+                            <option value="#A8B5A0">鼠尾草綠</option>
+                            <option value="#B7A9A1">灰棕色</option>
+                            <option value="#C5A6A0">乾燥玫瑰</option>
+                            <option value="#A6B5BD">霧霾藍</option>
+                            <option value="#C5B99F">燕麥色</option>
+                            <option value="#B4ABC1">灰紫色</option>
+                            <option value="#B7B7A5">橄欖灰</option>
+                            <option value="#C4AFAF">灰粉色</option>
+                        </select>
+
+                        <button type="submit" class="primary-button">
+                            ＋ 新增習慣
+                        </button>
+
+                    </form>
+                </section>
+
+                <section class="section-block">
+                    <h3>習慣清單</h3>
+                    <div id="allHabitList" class="habit-list"></div>
+                </section>
+
+            </section>
+
+
+            <!-- 追蹤 -->
+            <section id="trackingPage" class="page">
+
+                <div class="page-heading">
+                    <h2>習慣追蹤</h2>
+                    <p>回顧每天努力留下的紀錄。</p>
+                </div>
+
+                <section class="calendar-card">
+
+                    <div class="calendar-header">
+                        <button id="prevMonth" class="calendar-arrow">‹</button>
+                        <h3 id="calendarMonth"></h3>
+                        <button id="nextMonth" class="calendar-arrow">›</button>
+                    </div>
+
+                    <div class="calendar-grid" id="calendarGrid"></div>
+
+                    <p class="calendar-hint">有圓點代表當天有完成習慣。</p>
+
+                </section>
+
+                <section class="section-block">
+                    <h3 id="selectedDateTitle">今日紀錄</h3>
+                    <div id="selectedDateHabits" class="habit-list"></div>
+                </section>
+
+            </section>
+
+
+            <!-- 統計與月回顧 -->
+            <section id="statsPage" class="page">
+
+                <div class="page-heading">
+                    <h2>月回顧</h2>
+                    <p>選擇月份，檢視每一段時間的累積。</p>
+                </div>
+
+                <section class="month-selector">
+                    <button id="prevStatsMonth" class="calendar-arrow">‹</button>
+                    <h3 id="statsMonthTitle"></h3>
+                    <button id="nextStatsMonth" class="calendar-arrow">›</button>
+                </section>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <span>本月打卡次數</span>
+                        <strong id="monthTotal">0</strong>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>每週目標達成率</span>
+                        <strong id="monthRate">0%</strong>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>本月完成習慣數</span>
+                        <strong id="monthActiveHabits">0</strong>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>習慣總數</span>
+                        <strong id="habitTotal">0</strong>
+                    </div>
+
+                </div>
+
+                <p id="statsExplanation" class="stats-explanation"></p>
+
+                <section class="section-block">
+                    <h3>各項習慣表現</h3>
+                    <div id="habitStats" class="stats-list"></div>
+                </section>
+
+            </section>
+
+
+            <!-- 設定 -->
+            <section id="settingsPage" class="page">
+
+                <div class="page-heading">
+                    <h2>設定</h2>
+                    <p>管理你的個人習慣資料。</p>
+                </div>
+
+                <section class="setting-card">
+                    <h3>外觀設定</h3>
+
+                    <div class="setting-row">
+                        <div>
+                            <strong>深色模式</strong>
+                            <p>切換頁面顯示風格</p>
+                        </div>
+
+                        <button id="settingThemeToggle" class="secondary-button">
+                            切換
+                        </button>
+                    </div>
+                </section>
+
+                <section class="setting-card">
+                    <h3>資料備份</h3>
+
+                    <p class="muted-text">
+                        將習慣及打卡紀錄匯出為 JSON 檔案。
+                        換裝置前請先備份資料。
+                    </p>
+
+                    <button id="exportButton" class="primary-button">
+                        匯出資料
+                    </button>
+
+                    <label for="importFile" class="import-label">
+                        匯入備份資料
+                    </label>
+
+                    <input
+                        type="file"
+                        id="importFile"
+                        accept=".json,application/json"
+                    >
+
+                    <p class="small-note">
+                        匯入會以備份資料取代目前的習慣紀錄。
+                    </p>
+                </section>
+
+                <section class="setting-card">
+                    <h3>關於</h3>
+                    <p>My Little Habits</p>
+                    <p class="muted-text">A little progress every day.</p>
+                </section>
+
+            </section>
+
+        </main>
+
+
+        <!-- 底部導覽 -->
+        <nav class="bottom-nav">
+
+            <button class="nav-item active" data-page="homePage">
+                <span>⌂</span>
+                <small>首頁</small>
+            </button>
+
+            <button class="nav-item" data-page="habitsPage">
+                <span>◇</span>
+                <small>習慣</small>
+            </button>
+
+            <button class="nav-item" data-page="trackingPage">
+                <span>▦</span>
+                <small>追蹤</small>
+            </button>
+
+            <button class="nav-item" data-page="statsPage">
+                <span>▤</span>
+                <small>月回顧</small>
+            </button>
+
+            <button class="nav-item" data-page="settingsPage">
+                <span>⚙</span>
+                <small>設定</small>
+            </button>
+
+        </nav>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
